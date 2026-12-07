@@ -108,6 +108,8 @@ const PROJECTS = [
       { file: "photos/studio/tangerines.jpg", caption: "" },
       { file: "photos/studio/calla-lily.jpg", caption: "" },
       { file: "photos/studio/yucca.jpg", caption: "" },
+      { file: "photos/studio/helmet.jpg", caption: "" },
+      { file: "photos/studio/kettle.jpg", caption: "" },
     ],
   },
   {
