@@ -77,7 +77,7 @@
     const awards = SITE.awards || [];
     if (awards.length) {
       $("#awards").innerHTML = awards.map((w) => {
-        const name = w.link ? `<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} <span class="arrow">↗</span></a>` : esc(w.name);
+        const name = w.link ? `<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>` : esc(w.name);
         return `<li><span class="aw-name">${name}</span><span class="aw-result mono">${esc(w.result || "")}</span></li>`;
       }).join("");
     } else $("#awards-block").remove();
