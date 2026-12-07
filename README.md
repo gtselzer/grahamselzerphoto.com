@@ -58,5 +58,10 @@ The theme colours are at the top of `assets/style.css` (`--bg`, `--fg`, `--accen
 The contact form sends messages through Web3Forms, which emails them to the address on your Web3Forms account. Paste your access key into `web3formsKey` in `content.js`. Until a key is there, the form tells visitors it isn't set up yet.
 
 ## Putting it online
-Any static host works — e.g. drag this folder onto https://app.netlify.com/drop, or use GitHub Pages / Cloudflare Pages, then connect your domain.
-You don't need to upload `Edit Site.command`, the `editor` folder or `photos/_deleted`; they're only for editing on your computer.
+The site is hosted on GitHub Pages at https://grahamselzerphoto.com. To publish changes, run this in Terminal:
+
+```bash
+cd "/Users/grahamselzer/Desktop/Photography Website" && editor/stamp-versions.sh && git add -A && git commit -m "Update site" && git push
+```
+
+`stamp-versions.sh` gives the pages a new version tag whenever the style, content or script files change, so visitors' browsers load the new copies instead of mixing old and new ones. The photo editor runs it for you on every save; the command above runs it again in case you edited a file by hand.

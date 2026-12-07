@@ -159,6 +159,8 @@ def save(projects):
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(head + render_projects(projects))
     os.replace(tmp, CONTENT)
+    # Give the pages a new version tag so visitors' browsers fetch the new content.js.
+    subprocess.run(["bash", os.path.join(ROOT, "editor", "stamp-versions.sh")], capture_output=True)
     # Photos no longer used anywhere go to photos/_deleted (not erased).
     moved = []
     for rel in sorted(before - after):
