@@ -93,14 +93,14 @@ const PROJECTS = [
     title: "Studio",
     year: "",
     description: "",
-    cover: "photos/studio/watch.jpg",
+    cover: "photos/studio/mascara.jpg",
     photos: [
+      { file: "photos/studio/mascara.jpg", caption: "" },
       { file: "photos/studio/watch.jpg", caption: "" },
       { file: "photos/studio/roses.jpg", caption: "" },
       { file: "photos/studio/tangerines.jpg", caption: "" },
       { file: "photos/studio/calla-lily.jpg", caption: "" },
       { file: "photos/studio/yucca.jpg", caption: "" },
-      { file: "photos/studio/mascara.jpg", caption: "" },
     ],
   },
   {
