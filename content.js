@@ -23,9 +23,16 @@ const SITE = {
   name: "Graham Selzer",
   tagline: "Photographs",
   intro:
-    "Dallas based student photographer.",
+    "Graham Selzer attends St. Mark's School of Texas, where he studies under the mentorship of Scott Hunt.",
   instagram: "graham_selzer_photo", // without the @ — leave "" to hide
   location: "Dallas",
+
+  // Awards, shown under the About text on the home page. "link" is optional.
+  // Leave awards: [] to hide the list.
+  awards: [
+    { name: "Young American Talent", result: "3× nominated", link: "https://yat2026.artcall.org" },
+    { name: "ATPI Fall Contest", result: "1st place, 3rd place, 1st honorable mention", link: "https://www.atpi.org/fallcontest/" },
+  ],
 
   // Wide banner across the top of the home page (and the "Higher Ground" gallery).
   // "project" is the slug of the gallery it links to. Use banner: null to hide it.

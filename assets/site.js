@@ -74,6 +74,13 @@
     $("#tagline").textContent = SITE.tagline;
     $("#location").textContent = SITE.location;
     $("#intro").textContent = SITE.intro;
+    const awards = SITE.awards || [];
+    if (awards.length) {
+      $("#awards").innerHTML = awards.map((w) => {
+        const name = w.link ? `<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} <span class="arrow">↗</span></a>` : esc(w.name);
+        return `<li><span class="aw-name">${name}</span><span class="aw-result mono">${esc(w.result || "")}</span></li>`;
+      }).join("");
+    } else $("#awards-block").remove();
     setupBanner();
     setupReel();
     renderIndex($("#index"));
