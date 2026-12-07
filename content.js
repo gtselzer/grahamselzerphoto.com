@@ -114,7 +114,31 @@ const PROJECTS = [
       { file: "photos/characters/balloon-cowboy.jpg", caption: "" },
       { file: "photos/characters/factory.jpg", caption: "" },
       { file: "photos/characters/notebook.jpg", caption: "" },
-      { file: "photos/characters/cat.jpg", caption: "" },
+    ],
+  },
+  {
+    slug: "animals",
+    title: "Animals",
+    year: "",
+    description: "Birds of the shore and the high forest, and one cat.",
+    cover: "photos/animals/oystercatcher.jpg",
+    photos: [
+      { file: "photos/animals/oystercatcher.jpg", caption: "" },
+      { file: "photos/animals/jay-pinecones.jpg", caption: "" },
+      { file: "photos/animals/jay-lichen.jpg", caption: "" },
+      { file: "photos/animals/jay-branch.jpg", caption: "" },
+      { file: "photos/animals/cat.jpg", caption: "" },
+    ],
+  },
+  {
+    slug: "chromatic",
+    title: "Chromatic",
+    year: "",
+    description: "Landscapes washed in a single color.",
+    cover: "photos/chromatic/rainier.jpg",
+    photos: [
+      { file: "photos/chromatic/rainier.jpg", caption: "" },
+      { file: "photos/chromatic/baker.jpg", caption: "" },
     ],
   },
 ];
