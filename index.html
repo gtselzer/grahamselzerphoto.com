@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name} — Photographs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="home-banner"><a class="banner" id="banner"></a></section>
+
+  <section class="home-top">
+    <h1 class="sr-only" id="name"></h1>
+    <div class="reel">
+      <div class="reel-frame" id="reel-frame"><div class="reel-progress" id="reel-progress"></div></div>
+      <div class="reel-bar mono">
+        <span><span class="accent" id="reel-count"></span> &nbsp; <span id="reel-title"></span></span>
+        <span class="muted"><span id="tagline"></span> — <span id="location"></span></span>
+        <button id="reel-next">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement">
+    <p class="mono muted">(About)</p>
+    <p class="reveal" id="intro"></p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="label mono"><span>(Index)</span><a href="projects.html" class="muted">View as grid →</a></div>
+    <ul class="index" id="index"></ul>
+  </section>
+</main>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

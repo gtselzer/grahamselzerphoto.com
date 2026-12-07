@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — {name}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+<main>
+  <section class="page-head">
+    <div class="row mono muted"><span>(Contact)</span><span>Say hello</span></div>
+    <h1 class="display mask"><span>Contact</span></h1>
+  </section>
+  <section class="section contact-grid" style="padding-top:0">
+    <div class="details mono reveal">
+      <div id="c-instagram-row"><span class="muted">Instagram</span><a id="c-instagram" target="_blank" rel="noopener"></a></div>
+      <div><span class="muted">Based in</span><span id="c-location"></span></div>
+      <div><span class="muted">Note</span><span class="muted" style="text-transform:none;letter-spacing:.02em">Questions about the work, or just want to say hello? Write any time.</span></div>
+    </div>
+    <form id="contact-form" class="reveal">
+      <div class="two">
+        <div class="field"><label class="mono muted" for="name">Name</label><input id="name" name="name" required></div>
+        <div class="field"><label class="mono muted" for="email">Email</label><input id="email" name="email" type="email" required></div>
+      </div>
+      <div class="field"><label class="mono muted" for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <!-- spam trap: real visitors never see or tick this -->
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn mono" type="submit">Send <span>→</span></button>
+      <p class="form-note mono muted" id="form-note"></p>
+    </form>
+  </section>
+</main>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

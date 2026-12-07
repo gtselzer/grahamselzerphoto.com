@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="gallery">
+<main>
+  <section class="page-head">
+    <div class="row mono muted"><a href="projects.html">← All projects</a><span id="g-num"></span></div>
+    <div class="g-head">
+      <h1 class="display mask"><span id="g-title"></span></h1>
+      <p class="desc reveal"><span class="mono" id="g-year"></span><span id="g-desc"></span></p>
+    </div>
+  </section>
+  <div class="label mono"><span class="muted">Click a photograph to view it full screen</span></div>
+  <div class="stream" id="g-photos"></div>
+  <a class="next-project" id="next" href="#">
+    <span class="mono"><span class="muted">Next project</span><span class="accent" id="next-num"></span></span>
+    <div class="np-img reveal-img" id="next-img"></div>
+    <h2 class="display" id="next-title"></h2>
+  </a>
+</main>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
