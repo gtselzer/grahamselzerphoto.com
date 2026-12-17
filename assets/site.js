@@ -2,6 +2,7 @@
 (function () {
   document.documentElement.classList.add("js");
   const page = document.body.dataset.page;
+  if (SITE.accent && /^#[0-9a-f]{3,8}$/i.test(SITE.accent)) document.documentElement.style.setProperty("--accent", SITE.accent);
   // Galleries with no photos yet stay hidden from visitors.
   for (let i = PROJECTS.length - 1; i >= 0; i--) if (!PROJECTS[i].photos || !PROJECTS[i].photos.length) PROJECTS.splice(i, 1);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -70,20 +71,26 @@
      HOME
      ====================================================================== */
   if (page === "home") {
+    // Home sections appear in the order set in content.js (homeSections); any left out are hidden.
+    const order = Array.isArray(SITE.homeSections) ? SITE.homeSections : ["banner", "slideshow", "index", "about"];
+    const main = $("main");
+    main.querySelectorAll("[data-section]").forEach((sec) => { if (!order.includes(sec.dataset.section)) sec.remove(); });
+    order.forEach((name) => { const sec = main.querySelector(`[data-section="${name}"]`); if (sec) main.append(sec); });
+
     $("#name").textContent = SITE.name;
-    $("#tagline").textContent = SITE.tagline;
-    $("#location").textContent = SITE.location;
-    $("#intro").textContent = SITE.intro;
+    if ($("#tagline")) { $("#tagline").textContent = SITE.tagline; $("#location").textContent = SITE.location; }
+    if ($("#intro")) $("#intro").textContent = SITE.intro;
     const awards = SITE.awards || [];
-    if (awards.length) {
+    if (!$("#awards")) { /* About section hidden */ }
+    else if (awards.length) {
       $("#awards").innerHTML = awards.map((w) => {
         const name = w.link ? `<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 7.5 7.5 2.5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>` : esc(w.name);
         return `<li><span class="aw-name">${name}</span><span class="aw-result mono">${esc(w.result || "")}</span></li>`;
       }).join("");
     } else $("#awards-block").remove();
-    setupBanner();
-    setupReel();
-    renderIndex($("#index"));
+    if ($("#banner")) setupBanner();
+    if ($("#reel-frame")) setupReel();
+    if ($("#index")) renderIndex($("#index"));
   }
 
   // Full-width panorama across the top of the home page (set in content.js → banner)
@@ -208,8 +215,10 @@
     $("#g-desc").textContent = project.description || "";
 
     const wrap = $("#g-photos");
+    if (project.layout === "grid") wrap.classList.add("grid");
+    const SIZES = ["large", "medium", "small", "wide"];
     wrap.innerHTML = project.photos.map((ph, n) => `
-      <figure class="photo" data-i="${n}">
+      <figure class="photo" data-i="${n}"${SIZES.includes(ph.size) ? ` data-size="${ph.size}"` : ""}>
         <div class="frame reveal-img">
           <img ${n < 2 ? "src" : "data-src"}="${esc(ph.file)}" alt="${esc(ph.caption || project.title + " " + (n + 1))}" ${n < 2 ? 'fetchpriority="high"' : ""} decoding="async">
         </div>

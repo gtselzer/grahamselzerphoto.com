@@ -90,6 +90,7 @@ body.leaving { opacity: 0; transition: opacity .28s ease; }
 
 main { padding: 0 var(--gutter); }
 .section { padding: clamp(56px, 9vw, 130px) 0; }
+.section + .section { padding-top: 0; }  /* two sections in a row share one gap */
 .label { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: clamp(28px, 4vw, 56px); }
 
 /* Photos are preloaded and appear without a wipe (see LOADING in site.js). */
@@ -202,6 +203,25 @@ main { padding: 0 var(--gutter); }
 .stream .frame { width: fit-content; max-width: 100%; background: #000; }
 .stream .frame:not(.loaded) { width: 100%; min-height: 70vh; min-height: 70svh; }
 .stream img { max-height: calc(100vh - 130px); max-height: calc(100svh - 130px); max-width: 100%; width: auto; height: auto; }
+/* Photo sizes (set per photo in the editor). Default is as large as the screen allows. */
+.stream .photo[data-size="large"] .frame { max-width: 80%; }
+.stream .photo[data-size="large"] img { max-height: calc(85svh - 110px); }
+.stream .photo[data-size="medium"] .frame { max-width: 62%; }
+.stream .photo[data-size="medium"] img { max-height: calc(70svh - 90px); }
+.stream .photo[data-size="small"] .frame { max-width: 44%; }
+.stream .photo[data-size="small"] img { max-height: calc(55svh - 70px); }
+@media (max-width: 720px) {
+  .stream .photo[data-size="medium"] .frame { max-width: 86%; }
+  .stream .photo[data-size="small"] .frame { max-width: 70%; }
+}
+/* Grid layout (set per gallery): two columns; "wide" photos span both */
+.stream.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) clamp(16px, 2.2vw, 32px); align-items: start; }
+.stream.grid .photo { justify-items: stretch; }
+.stream.grid .frame, .stream.grid .frame:not(.loaded) { width: 100%; max-width: 100%; }
+.stream.grid .frame:not(.loaded) { min-height: 40vh; }
+.stream.grid img { width: 100%; max-height: none; }
+.stream.grid .photo[data-size="wide"] { grid-column: 1 / -1; }
+@media (max-width: 720px) { .stream.grid { grid-template-columns: 1fr; } }
 .cap { display: flex; gap: 14px; padding-top: 12px; }
 .cap .accent { min-width: 26px; }
 .frame { cursor: zoom-in; }

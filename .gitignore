@@ -1,8 +1,7 @@
 # Only needed on this computer
 .DS_Store
 .claude/
-editor/backups/
-editor/.incoming/
+editor/
 photos/_deleted/
 *.tmp
 __pycache__/
